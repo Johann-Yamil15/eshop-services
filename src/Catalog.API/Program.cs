@@ -2,6 +2,13 @@ using Catalog.API.Exceptions;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Render (y otros hosts) asignan el puerto dinamicamente via la variable de entorno PORT.
+var port = Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrEmpty(port))
+{
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+}
+
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
 builder.Services.AddCarter();
 
